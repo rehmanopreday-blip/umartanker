@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Umar Tanker</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#00C853;--pg:rgba(0,200,83,.2);--s:#00B0FF;--sg:rgba(0,176,255,.2);--gr:linear-gradient(135deg,#00C853,#00B0FF);--grr:linear-gradient(135deg,#00B0FF,#00C853);--bg:#060E1A;--bg2:#0B1628;--c:#111F38;--ch:#162B4D;--t:#EAF0F8;--t2:#8FA4C0;--t3:#4E6585;--bd:rgba(255,255,255,.06);--bd2:rgba(255,255,255,.1);--dng:#FF5252;--dngb:rgba(255,82,82,.1);--wrn:#FFD740;--wrnb:rgba(255,215,64,.1);--suc:#69F0AE;--sucb:rgba(105,240,174,.1);--ibg:rgba(0,176,255,.1);--r:14px;--rs:10px;--rx:7px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--t);-webkit-tap-highlight-color:transparent;user-select:none}
+input,select,textarea,button{font-family:inherit;outline:none;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:0}
+#app{width:100%;height:100%;max-width:500px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg)}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;transform:translateY(16px) scale(.98);transition:opacity .35s,transform .35s cubic-bezier(.4,0,.2,1);-webkit-overflow-scrolling:touch}
+.scr.on{opacity:1;pointer-events:auto;transform:none}
+.scr.nn{padding-bottom:0}.scr.un{padding-bottom:86px}.scr.an{padding-bottom:68px}.scr.cn{padding-bottom:70px}
+.gl{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.06}
+.g1{width:260px;height:260px;background:var(--p);top:-70px;right:-70px}
+.g2{width:200px;height:200px;background:var(--s);bottom:50px;left:-50px}
+#splash{display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200}
+.slogo{width:110px;height:110px;border-radius:28px;background:var(--gr);display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff;box-shadow:0 8px 50px var(--pg);animation:sp 2.5s ease-in-out infinite}
+@keyframes sp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.stit{font-size:30px;font-weight:900;margin-top:22px;background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ssub{color:var(--t3);font-size:12px;margin-top:5px;letter-spacing:3px;text-transform:uppercase}
+.sbar{margin-top:36px;width:140px;height:3px;background:var(--c);border-radius:3px;overflow:hidden;position:relative}
+.sbar::after{content:'';position:absolute;top:0;left:-40%;width:40%;height:100%;background:var(--gr);border-radius:3px;animation:ld 1.4s ease-in-out infinite}
+@keyframes ld{0%{left:-40%}100%{left:100%}}
+.wvs{position:absolute;bottom:0;left:0;width:100%;height:100px;overflow:hidden;opacity:.1}
+.wvs div{position:absolute;bottom:0;width:200%;height:100%;background-size:50% 100%;animation:wm 5s linear infinite}
+.wvs div:nth-child(2){opacity:.5;animation-duration:7s;animation-direction:reverse;bottom:-8px}
+@keyframes wm{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.atp{padding:44px 24px 18px;text-align:center}
+.atp .ml{width:58px;height:58px;border-radius:16px;background:var(--gr);display:inline-flex;align-items:center;justify-content:center;font-size:23px;color:#fff;margin-bottom:12px;box-shadow:0 4px 24px var(--pg)}
+.atp h1{font-size:24px;font-weight:800}.atp p{color:var(--t3);font-size:12px;margin-top:3px}
+.tabs{display:flex;margin:0 24px;background:var(--c);border-radius:var(--r);padding:4px;position:relative}
+.tab{flex:1;text-align:center;padding:11px;font-weight:600;font-size:13px;border-radius:var(--rs);cursor:pointer;transition:.3s;position:relative;z-index:1;color:var(--t3)}
+.tab.on{color:#fff}
+.tbg{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);background:var(--gr);border-radius:var(--rs);transition:.35s cubic-bezier(.4,0,.2,1);z-index:0}
+.tbg.r{left:50%}
+.fm{padding:22px 24px;display:none}.fm.on{display:block;animation:fu .3s ease}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px}
+.fi{width:100%;padding:12px 14px;background:var(--c);border:1.5px solid var(--bd);border-radius:var(--rs);font-size:14px;color:var(--t);transition:.3s}
+.fi:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--pg)}
+.fi::placeholder{color:var(--t3)}
+select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234E6585' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+textarea.fi{resize:none;min-height:70px}
+.fl{display:block;text-align:right;font-size:12px;color:var(--s);font-weight:600;cursor:pointer;margin-top:-6px;margin-bottom:12px}
+.fl:active{opacity:.7}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:13px;border-radius:var(--rs);font-size:14px;font-weight:700;cursor:pointer;transition:.25s;overflow:hidden}
+.btn:active{transform:scale(.97)}
+.bg{background:var(--gr);color:#fff;box-shadow:0 4px 20px var(--pg)}
+.bo{border:1.5px solid var(--bd2);color:var(--t2)}
+.bd{background:var(--dng);color:#fff}
+.bsm{padding:10px 16px;font-size:12px;width:auto;border-radius:var(--rx);font-weight:700}
+.bxs{padding:7px 12px;font-size:11px;width:auto;border-radius:var(--rx);font-weight:700}
+.binf{background:var(--s);color:#fff}
+.alink{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:11px;cursor:pointer;border-radius:var(--rs);transition:.3s;border:1px solid transparent}
+.alink:active{border-color:var(--bd2);background:var(--c)}
+.alink i,.alink span{color:var(--t3);font-size:11px}
+.alink span{letter-spacing:1px;text-transform:uppercase}
+.alb{padding:48px 24px 36px;text-align:center}
+.ali{width:72px;height:72px;border-radius:50%;background:var(--c);border:2px solid var(--bd2);display:inline-flex;align-items:center;justify-content:center;font-size:28px;color:var(--s);margin-bottom:16px}
+.alb h2{font-size:22px;font-weight:800}.alb>p{color:var(--t3);font-size:13px;margin:4px 0 24px}
+.fpb{padding:28px 24px}
+.fpb h2{font-size:20px;font-weight:800;margin-bottom:5px}
+.fpb>p{color:var(--t3);font-size:13px;margin-bottom:22px;line-height:1.5}
+.fps{display:none}.fps.on{display:block;animation:fu .3s ease}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dot.onl{background:var(--p);box-shadow:0 0 8px var(--pg)}
+.dot.ofl{background:var(--dng);box-shadow:0 0 8px rgba(255,82,82,.3)}
+.bnav{position:absolute;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-around;padding:7px 0 max(9px,env(safe-area-inset-bottom));z-index:50;backdrop-filter:blur(16px)}
+.bnav.un{height:76px}.bnav.avn{height:66px}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:5px 8px;border-radius:var(--rs);transition:.25s;position:relative}
+.ni i{font-size:18px;color:var(--t3);transition:.25s}
+.ni span{font-size:9px;font-weight:600;color:var(--t3);transition:.25s}
+.ni.on i{color:var(--p)}.ni.on span{color:var(--p)}
+.ni.on::before{content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:18px;height:3px;background:var(--gr);border-radius:0 0 3px 3px}
+.nbg{position:absolute;top:0;right:1px;min-width:15px;height:15px;border-radius:8px;background:var(--dng);color:#fff;font-size:8px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.dh{padding:20px 22px 0;display:flex;align-items:center;justify-content:space-between}
+.dh-t h2{font-size:20px;font-weight:800}
+.dh-t p{color:var(--t3);font-size:12px;margin-top:1px;display:flex;align-items:center;gap:5px}
+.dh-a{width:42px;height:42px;border-radius:50%;background:var(--gr);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;cursor:pointer;transition:.25s}
+.dh-a:active{transform:scale(.92)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:16px 22px}
+.sc{background:var(--c);border-radius:var(--r);padding:14px;border:1px solid var(--bd);transition:.25s;cursor:pointer}
+.sc:active{transform:scale(.97);background:var(--ch)}
+.sci{width:34px;height:34px;border-radius:var(--rx);display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:9px}
+.scn{font-size:22px;font-weight:900}.scl{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.asts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:14px 22px}
+.asc{background:var(--c);border-radius:var(--rs);padding:12px 6px;text-align:center;border:1px solid var(--bd)}
+.asc .n{font-size:20px;font-weight:900}.asc .l{font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-top:1px}
+.seh{display:flex;align-items:center;justify-content:space-between;padding:0 22px;margin-bottom:10px}
+.seh h3{font-size:15px;font-weight:700}.seh a{font-size:12px;color:var(--p);font-weight:600;cursor:pointer}
+.stars{display:flex;gap:5px}.stars i{font-size:22px;color:var(--t3);cursor:pointer;transition:.15s}
+.stars i.f{color:var(--wrn)}.stars i:hover{transform:scale(1.15)}
+.arating{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.arating .num{font-size:18px;font-weight:900;color:var(--wrn)}
+.arating .sm{display:flex;gap:2px;font-size:11px}.arating .sm i.f{color:var(--wrn)}
+.arating .cnt{font-size:11px;color:var(--t3)}
+.bc{background:var(--c);border-radius:var(--r);margin:0 22px 9px;padding:14px;border:1px solid var(--bd);transition:.25s;cursor:pointer}
+.bc:active{background:var(--ch);transform:scale(.988)}
+.bc-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.bc-id{font-size:10px;color:var(--t3);font-weight:600;font-family:monospace}
+.bc-cat{font-size:9px;font-weight:800;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.ce{background:var(--sucb);color:var(--suc)}.cf{background:var(--ibg);color:var(--s)}.cnn{background:var(--wrnb);color:var(--wrn)}
+.bc-nm{font-size:14px;font-weight:700;margin-bottom:4px}
+.bc-m{font-size:11px;color:var(--t3);display:flex;flex-direction:column;gap:2px}
+.bc-m i{width:14px;font-size:10px}
+.bc-f{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.bc-tm{font-size:10px;color:var(--t3)}
+.sb{font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
+.sp{background:var(--wrnb);color:var(--wrn)}.sa{background:var(--sucb);color:var(--suc)}.sr{background:var(--dngb);color:var(--dng)}.sco{background:var(--ibg);color:var(--s)}
+.fsh{padding:16px 22px;display:flex;align-items:center;gap:11px}
+.fsh .bk{width:36px;height:36px;border-radius:var(--rs);background:var(--c);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--t2);border:1px solid var(--bd);transition:.25s}
+.fsh .bk:active{background:var(--ch)}.fsh h2{font-size:17px;font-weight:800}
+.gps{display:flex;align-items:center;gap:8px;padding:11px 14px;background:rgba(0,200,83,.06);border:1.5px dashed rgba(0,200,83,.4);border-radius:var(--rs);color:var(--p);font-size:12px;font-weight:600;cursor:pointer;transition:.3s}
+.gps:active{background:rgba(0,200,83,.12)}.gps.ok{border-style:solid;background:rgba(0,200,83,.1);color:var(--suc)}
+.gcc{font-size:10px;color:var(--t3);margin-top:4px;word-break:break-all;display:none}
+.ds{padding:0 22px;margin-bottom:16px}
+.ds h3{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px}
+.dc{background:var(--c);border-radius:var(--r);padding:14px;border:1px solid var(--bd)}
+.dr{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bd)}
+.dr:last-child{border-bottom:none}
+.dl{font-size:12px;color:var(--t3);flex-shrink:0;margin-right:8px}
+.dv{font-size:12px;font-weight:500;text-align:right;word-break:break-all;max-width:60%}
+.mw{width:100%;height:180px;border-radius:var(--rs);overflow:hidden;margin-top:8px;background:var(--c);border:1px solid var(--bd)}
+.mw iframe{width:100%;height:100%;border:none}
+.ap{background:var(--c);border-radius:var(--r);margin:0 22px 14px;padding:16px;border:1px solid var(--bd2)}
+.ap h3{font-size:13px;font-weight:700;color:var(--t2);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.ap h3 i{color:var(--p)}
+.abtn{display:flex;flex-wrap:wrap;gap:7px}
+.payc{background:var(--c);border-radius:var(--r);margin:0 22px 14px;padding:16px;border:1.5px solid var(--bd2);position:relative;overflow:hidden}
+.payc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gr)}
+.payc.paid{border-color:rgba(0,200,83,.3)}.payc.paid::before{background:var(--p)}
+.payc.unpaid{border-color:rgba(255,215,64,.3)}.payc.unpaid::before{background:var(--wrn)}
+.pay-amt{font-size:26px;font-weight:900;margin:6px 0 3px}
+.pay-lbl{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:1px}
+.pay-st{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;margin-top:8px}
+.pay-msg{font-size:12px;color:var(--t2);margin-top:8px;line-height:1.5;padding:8px;background:rgba(255,255,255,.02);border-radius:var(--rx)}
+.dbc{background:var(--c);border-radius:var(--r);margin:0 22px 14px;padding:14px;border:1.5px solid rgba(0,176,255,.2);display:flex;align-items:center;gap:12px}
+.db-av{width:44px;height:44px;border-radius:50%;background:var(--grr);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}
+.db-n h4{font-size:13px;font-weight:700}.db-n p{font-size:12px;color:var(--t3)}.db-n a{color:var(--s);font-weight:600}
+.prc{background:var(--c);border-radius:var(--r);margin:0 22px 14px;padding:22px;border:1px solid var(--bd);text-align:center}
+.pr-av{width:76px;height:76px;border-radius:50%;background:var(--gr);display:inline-flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;margin-bottom:10px;box-shadow:0 4px 24px var(--pg)}
+.prc h3{font-size:18px;font-weight:800}.prc>p{color:var(--t3);font-size:13px;margin-top:2px}
+.si{background:var(--c);border-radius:var(--r);margin:0 22px 9px;padding:14px 16px;border:1px solid var(--bd);display:flex;align-items:center;gap:12px;cursor:pointer;transition:.25s}
+.si:active{background:var(--ch)}
+.si i{font-size:17px;width:22px;text-align:center}
+.si .st{flex:1}.si .st h4{font-size:13px;font-weight:600}.si .st p{font-size:11px;color:var(--t3)}
+.si .sa{color:var(--t3);font-size:13px}
+.si.dng{border-color:rgba(255,82,82,.15)}.si.dng i,.si.dng .st h4{color:var(--dng)}
+.cml{padding:10px 22px 120px}
+.cm{display:flex;gap:9px;margin-bottom:12px;max-width:85%}
+.cm.me{margin-left:auto;flex-direction:row-reverse}
+.cm-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;margin-top:2px}
+.cm-av.ua{background:var(--gr)}.cm-av.aa{background:linear-gradient(135deg,#FFD740,#FF9100)}
+.cm-b{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5}
+.cm.me .cm-b{background:var(--gr);color:#fff;border-bottom-right-radius:4px}
+.cm.them .cm-b{background:var(--c);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.cm-tm{font-size:9px;color:var(--t3);margin-top:3px}.cm.me .cm-tm{text-align:right}
+.cbar{position:absolute;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--bd);display:flex;align-items:center;gap:7px;padding:9px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:10}
+.cbar input{flex:1;padding:10px 14px;background:var(--c);border:1.5px solid var(--bd);border-radius:22px;font-size:13px;color:var(--t);transition:.3s}
+.cbar input:focus{border-color:var(--p)}
+.cbar button{width:40px;height:40px;border-radius:50%;background:var(--gr);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;cursor:pointer;flex-shrink:0;transition:.25s}
+.cbar button:active{transform:scale(.9)}
+.chi{flex:1}.chi h4{font-size:14px;font-weight:700}.chi p{font-size:11px;color:var(--t3)}
+.nc{display:flex;gap:11px;padding:13px 22px;border-bottom:1px solid var(--bd);transition:.2s}
+.nc:active{background:var(--c)}
+.nic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.nac{background:var(--sucb);color:var(--suc)}.nrc{background:var(--dngb);color:var(--dng)}.ncc{background:var(--ibg);color:var(--s)}.npc{background:var(--wrnb);color:var(--wrn)}.nmc{background:var(--ibg);color:var(--s)}
+.nct h4{font-size:13px;font-weight:700;margin-bottom:2px}.nct p{font-size:11px;color:var(--t3);line-height:1.5}.nct .nt{font-size:9px;color:var(--t3);margin-top:2px}
+.ccc{background:var(--c);border-radius:var(--r);margin:0 22px 10px;padding:16px;border:1px solid var(--bd);display:flex;align-items:center;gap:12px;cursor:pointer;transition:.2s}
+.ccc:active{background:var(--ch)}
+.cci{width:46px;height:46px;border-radius:var(--rs);background:var(--gr);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}
+.ccn h4{font-size:13px;font-weight:700;margin-bottom:2px}.ccn p{font-size:12px;color:var(--t3);line-height:1.5}
+.af{display:flex;gap:6px;padding:0 22px;overflow-x:auto;margin-bottom:12px}
+.af::-webkit-scrollbar{display:none}
+.fc{padding:6px 13px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;transition:.25s;background:var(--c);color:var(--t3);border:1px solid var(--bd)}
+.fc.on{background:var(--gr);color:#fff;border-color:transparent}
+.sw{margin:0 22px 12px;position:relative}
+.sw input{width:100%;padding:10px 14px 10px 38px;background:var(--c);border:1.5px solid var(--bd);border-radius:var(--rs);font-size:13px;transition:.3s}
+.sw input:focus{border-color:var(--p)}
+.sw i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:13px}
+.df{display:flex;gap:7px;padding:0 22px;margin-bottom:12px}
+.df input{flex:1;padding:8px 11px;background:var(--c);border:1.5px solid var(--bd);border-radius:var(--rx);font-size:12px;color:var(--t);transition:.3s}
+.df input:focus{border-color:var(--p)}
+.ah{padding:14px 22px;display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+.ah h2{font-size:16px;font-weight:800}
+.ah .bk{width:32px;height:32px;border-radius:var(--rx);background:var(--c);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--t2);border:1px solid var(--bd);transition:.25s}
+.ah .bk:active{background:var(--ch)}
+.es{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 34px;text-align:center}
+.es i{font-size:46px;color:var(--t3);opacity:.25;margin-bottom:12px}
+.es h3{font-size:14px;font-weight:700;color:var(--t2);margin-bottom:4px}
+.es p{font-size:12px;color:var(--t3);line-height:1.5}
+.tc{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;width:calc(100% - 40px);max-width:420px;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.tt{padding:12px 15px;border-radius:var(--rs);font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;animation:tin .3s ease;pointer-events:auto;backdrop-filter:blur(16px);border:1px solid var(--bd2)}
+.tt.ts{background:rgba(0,200,83,.12);color:var(--suc);border-color:rgba(0,200,83,.25)}
+.tt.te{background:rgba(255,82,82,.12);color:#FF8A80;border-color:rgba(255,82,82,.25)}
+.tt.ti{background:rgba(0,176,255,.12);color:#80D8FF;border-color:rgba(0,176,255,.25)}
+.tt.out{animation:tout .25s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tout{to{opacity:0;transform:translateY(-14px)}}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;pointer-events:none;transition:.3s}
+.mo.show{opacity:1;pointer-events:auto}
+.mbox{background:var(--c);border-radius:var(--r);padding:24px;width:100%;max-width:320px;border:1px solid var(--bd2);transform:scale(.88);transition:.3s}
+.mo.show .mbox{transform:scale(1)}
+.mbox h3{font-size:16px;font-weight:800;margin-bottom:5px}
+.mbox p{font-size:13px;color:var(--t3);line-height:1.5;margin-bottom:18px}
+.mbox .mbb{display:flex;gap:7px}.mbox .mbb .btn{flex:1}
+.mbox .fg{margin-bottom:14px}
+.mbox .fi{text-align:center}
+.sep{height:1px;background:var(--bd);margin:16px 22px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="tc" id="tc"></div>
+<div class="mo" id="modal"><div class="mbox"><h3 id="mT"></h3><p id="mM"></p><div id="mBd"></div><div class="mbb" id="mBtns"><button class="btn bo" onclick="cM()">Cancel</button><button class="btn bg" id="mOk">Confirm</button></div></div></div>
+
+<div class="scr on nn" id="splash"><div class="gl g1"></div><div class="gl g2"></div><div class="slogo"><i class="fas fa-truck-water"></i></div><div class="stit">Umar Tanker</div><div class="ssub">Water Delivery Service</div><div class="sbar"></div><div class="wvs"><div style="background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 100%22%3E%3Cpath fill=%22%2300C853%22 d=%22M0,50C240,90 480,10 720,50C960,90 1200,10 1440,50L1440,100L0,100Z%22/%3E%3C/svg%3E') repeat-x;background-size:50% 100%"></div><div style="background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 100%22%3E%3Cpath fill=%22%2300B0FF%22 d=%22M0,60C300,10 600,90 900,40C1100,10 1300,70 1440,40L1440,100L0,100Z%22/%3E%3C/svg%3E') repeat-x;background-size:50% 100%"></div></div></div>
+
+<div class="scr nn" id="auth"><div class="gl g1"></div><div class="gl g2"></div><div class="atp"><div class="ml"><i class="fas fa-truck-water"></i></div><h1>Welcome</h1><p>Book water tankers instantly</p></div><div class="tabs"><div class="tbg" id="tbg"></div><div class="tab on" data-t="l" onclick="swT('l')">Login</div><div class="tab" data-t="r" onclick="swT('r')">Register</div></div>
+<form class="fm on" id="fL" onsubmit="doLogin(event)"><div class="fg"><label>Mobile Number</label><input class="fi" id="lM" placeholder="03XXXXXXXXX" required maxlength="12"></div><div class="fg"><label>Password</label><input class="fi" type="password" id="lP" placeholder="Enter password" required minlength="4"></div><span class="fl" onclick="goForgot('user')">Forgot Password?</span><button class="btn bg" type="submit"><i class="fas fa-sign-in-alt"></i> Login</button></form>
+<form class="fm" id="fR" onsubmit="doReg(event)"><div class="fg"><label>Full Name</label><input class="fi" id="rN" placeholder="Your full name" required></div><div class="fg"><label>Mobile Number</label><input class="fi" id="rM" placeholder="03XXXXXXXXX" required maxlength="12"></div><div class="fg"><label>Password</label><input class="fi" type="password" id="rP" placeholder="Create password" required minlength="4"></div><button class="btn bg" type="submit"><i class="fas fa-user-plus"></i> Create Account</button></form>
+<div class="alink" onclick="go('aLog')"><i class="fas fa-shield-halved"></i><span>Admin Access</span></div></div>
+
+<div class="scr nn" id="aLog"><div class="gl g1"></div><div class="gl g2"></div><div class="alb"><div class="ali"><i class="fas fa-shield-halved"></i></div><h2>Admin Login</h2><p>Enter admin credentials to continue</p><form onsubmit="doALog(event)"><div class="fg"><label>Username</label><input class="fi" id="aU" placeholder="Enter username" required></div><div class="fg"><label>Password</label><input class="fi" type="password" id="aP" placeholder="Enter password" required></div><span class="fl" onclick="goForgot('admin')">Forgot Password?</span><button class="btn bg" type="submit" style="margin-bottom:10px"><i class="fas fa-lock-open"></i> Login as Admin</button><button class="btn bo" type="button" onclick="go('auth')"><i class="fas fa-arrow-left"></i> Back</button></form></div></div>
+
+<div class="scr nn" id="forgot"><div class="gl g1"></div><div class="fpb"><h2 id="fpT">Forgot Password</h2><p id="fpD">Enter your registered mobile number to reset your password.</p><div class="fps on" id="fp1"><div class="fg"><label id="fpL">Mobile Number</label><input class="fi" id="fpI" placeholder="03XXXXXXXXX" required></div><button class="btn bg" onclick="fpNext()"><i class="fas fa-arrow-right"></i> Continue</button><div style="height:10px"></div><button class="btn bo" onclick="go(fpBack())"><i class="fas fa-arrow-left"></i> Back</button></div><div class="fps" id="fp2"><div class="fg"><label>New Password</label><input class="fi" type="password" id="fpNP" placeholder="Enter new password" required minlength="4"></div><div class="fg"><label>Confirm Password</label><input class="fi" type="password" id="fpCP" placeholder="Confirm new password" required minlength="4"></div><button class="btn bg" onclick="fpSave()"><i class="fas fa-check"></i> Reset Password</button></div></div></div>
+
+<div class="scr un" id="uDash"><div class="gl g1"></div><div class="gl g2"></div><div class="dh"><div class="dh-t"><h2 id="uGr">Hello!</h2><p id="uSt"></p></div><div class="dh-a" id="uAv" onclick="go('uProf')">U</div></div><div class="stats" id="uSts"></div><div class="seh"><h3>Recent Bookings</h3><a onclick="go('uBL')">View All</a></div><div id="uRc"></div></div>
+
+<div class="scr un" id="bForm"><div class="fsh"><div class="bk" onclick="go('uDash')"><i class="fas fa-arrow-left"></i></div><h2>New Booking</h2></div><form onsubmit="doBook(event)" style="padding:0 22px"><div class="fg"><label>Full Name</label><input class="fi" id="bN" required></div><div class="fg"><label>Mobile Number</label><input class="fi" id="bM" required maxlength="12"></div><div class="fg"><label>Complete Address</label><textarea class="fi" id="bA" placeholder="House no, street, landmark..." required></textarea></div><div class="fg"><label>Google Maps Location (GPS)</label><div class="gps" id="gpsB" onclick="getGPS()"><i class="fas fa-location-crosshairs"></i><span id="gpsT">Capture My Location</span></div><div class="gcc" id="gpsC"></div></div><div class="fg"><label>Area</label><input class="fi" id="bAr" placeholder="e.g. Abdullah Khel" required></div><div style="display:flex;gap:9px"><div class="fg" style="flex:1"><label>Required Date</label><input class="fi" type="date" id="bD" required></div><div class="fg" style="flex:1"><label>Required Time</label><input class="fi" type="time" id="bT" required></div></div><div class="fg"><label>Customer Category</label><select class="fi" id="bC" required><option value="">Select category</option><option value="existing">Existing Tanker Customer</option><option value="family">Family Customer</option><option value="new">New Customer</option></select></div><div class="fg"><label>Additional Notes</label><textarea class="fi" id="bNt" placeholder="Special instructions (optional)"></textarea></div><button class="btn bg" type="submit"><i class="fas fa-paper-plane"></i> Submit Booking</button><div style="height:14px"></div></form></div>
+
+<div class="scr un" id="uBL"><div class="fsh"><div class="bk" onclick="go('uDash')"><i class="fas fa-arrow-left"></i></div><h2>My Bookings</h2></div><div id="uBLc"></div></div>
+
+<div class="scr un" id="uBD"><div class="fsh"><div class="bk" onclick="go('uBL')"><i class="fas fa-arrow-left"></i></div><h2>Booking Details</h2></div><div id="uBDc"></div></div>
+
+<div class="scr un" id="uNf"><div class="fsh"><div class="bk" onclick="go('uDash')"><i class="fas fa-arrow-left"></i></div><h2>Notifications</h2></div><div id="uNfc"></div></div>
+
+<div class="scr un" id="uProf"><div class="fsh"><div class="bk" onclick="go('uDash')"><i class="fas fa-arrow-left"></i></div><h2>Profile & Settings</h2></div><div id="uPrc"></div></div>
+
+<div class="scr cn" id="uChat"><div class="ah"><div class="bk" onclick="go('uBD')"><i class="fas fa-arrow-left"></i></div><div class="chi"><h4 id="ucHT">Chat</h4><p id="ucHP">Booking</p></div></div><div class="cml" id="ucMs"></div><div class="cbar"><input type="text" id="ucIn" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat('user')"><button onclick="sendChat('user')"><i class="fas fa-paper-plane"></i></button></div></div>
+
+<div class="scr un" id="uCont"><div class="fsh"><div class="bk" onclick="go('uProf')"><i class="fas fa-arrow-left"></i></div><h2>Contact Us</h2></div><div style="padding:6px 0 28px"><div class="ccc" onclick="window.open('tel:03077152915')"><div class="cci"><i class="fas fa-phone"></i></div><div class="ccn"><h4>Phone Number</h4><p>03077152915</p></div><i class="fas fa-chevron-right sa" style="margin-left:auto"></i></div><div class="ccc" style="cursor:default"><div class="cci" style="background:var(--grr)"><i class="fas fa-location-dot"></i></div><div class="ccn"><h4>Address</h4><p>Abdullah Khel, Sherakara Hassan Khel, Sub Division HSD</p></div></div><div class="ccc" style="cursor:default"><div class="cci" style="background:linear-gradient(135deg,#FFD740,#FF9100)"><i class="fas fa-clock"></i></div><div class="ccn"><h4>Booking Hours</h4><p>24/7 — Book anytime</p></div></div></div></div>
+
+<div class="scr an" id="aDash"><div class="ah"><h2><i class="fas fa-shield-halved" style="color:var(--p);margin-right:6px"></i>Admin Dashboard</h2><div class="bk" onclick="doAOut()"><i class="fas fa-sign-out-alt"></i></div></div><div class="asts" id="aSts"></div><div id="aRat" style="padding:0 22px;margin-bottom:14px"></div><div class="seh"><h3>Pending Requests</h3><a onclick="go('aBL')">View All</a></div><div id="aPnd"></div></div>
+
+<div class="scr an" id="aBL"><div class="ah"><h2>All Bookings</h2><div class="bk" onclick="go('aDash')"><i class="fas fa-arrow-left"></i></div></div><div class="sw"><i class="fas fa-search"></i><input id="aS" placeholder="Search name, mobile, area..." oninput="rAB()"></div><div class="df"><input type="date" id="dF" onchange="rAB()"><input type="date" id="dTo" onchange="rAB()"></div><div class="af" id="aCh"></div><div id="aBLc"></div></div>
+
+<div class="scr an" id="aBD"><div class="ah"><h2>Booking Details</h2><div class="bk" onclick="go('aBL')"><i class="fas fa-arrow-left"></i></div></div><div id="aBDc"></div></div>
+
+<div class="scr cn" id="aChat"><div class="ah"><div class="bk" onclick="go('aBD')"><i class="fas fa-arrow-left"></i></div><div class="chi"><h4 id="acHT">Chat</h4><p id="acHP">With Customer</p></div></div><div class="cml" id="acMs"></div><div class="cbar"><input type="text" id="acIn" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat('admin')"><button onclick="sendChat('admin')"><i class="fas fa-paper-plane"></i></button></div></div>
+
+<div class="scr an" id="aProf"><div class="ah"><h2>Admin Profile</h2><div class="bk" onclick="go('aDash')"><i class="fas fa-arrow-left"></i></div></div><div id="aPrc"></div></div>
+
+<div class="bnav un" id="uNav" style="display:none">
+<div class="ni on" data-s="uDash" onclick="nv(this,'uDash')"><i class="fas fa-home"></i><span>Home</span></div>
+<div class="ni" data-s="bForm" onclick="nv(this,'bForm')"><i class="fas fa-plus-circle"></i><span>Book</span></div>
+<div class="ni" data-s="uBL" onclick="nv(this,'uBL')"><i class="fas fa-list"></i><span>Bookings</span></div>
+<div class="ni" data-s="uNf" onclick="nv(this,'uNf')"><i class="fas fa-bell"></i><span>Alerts</span><div class="nbg" id="nBg" style="display:none">0</div></div>
+<div class="ni" data-s="uProf" onclick="nv(this,'uProf')"><i class="fas fa-user-circle"></i><span>Profile</span></div>
+</div>
+<div class="bnav avn" id="aNav" style="display:none">
+<div class="ni on" data-s="aDash" onclick="nv(this,'aDash')"><i class="fas fa-chart-pie"></i><span>Dashboard</span></div>
+<div class="ni" data-s="aBL" onclick="nv(this,'aBL')"><i class="fas fa-clipboard-list"></i><span>Bookings</span></div>
+<div class="ni" data-s="aProf" onclick="nv(this,'aProf')"><i class="fas fa-user-shield"></i><span>Profile</span></div>
+</div>
+</div>
+
+<script>
+/* ===== DATA LAYER ===== */
+const D={
+  g(k){try{return JSON.parse(localStorage.getItem('ut_'+k))||null}catch{return null}},
+  s(k,v){localStorage.setItem('ut_'+k,JSON.stringify(v))},
+  users(){return this.g('users')||[]},
+  setUsers(u){this.s('users',u)},
+  bookings(){return this.g('bookings')||[]},
+  setBookings(b){this.s('bookings',b)},
+  notifs(){return this.g('notifs')||[]},
+  setNotifs(n){this.s('notifs',n)},
+  msgs(){return this.g('msgs')||[]},
+  setMsgs(m){this.s('msgs',m)},
+  admin(){return this.g('admin')||{username:'Umar',password:'112233'}},
+  setAdmin(a){this.s('admin',a)},
+  sess(){return this.g('sess')},
+  setSess(s){this.s('sess',s)},
+  aSess(){return this.g('aSess')},
+  setASess(s){this.s('aSess',s)},
+  adminOn(){return this.g('adminOn')||false},
+  setAdminOn(v){this.s('adminOn',v)}
+};
+
+/* ===== HELPERS ===== */
+const gid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmtD=d=>{const dt=new Date(d);return dt.toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'})};
+const fmtT=t=>{const[h,m]=t.split(':');const hr=+h;return`${hr>12?hr-12:hr||12}:${m} ${hr>=12?'PM':'AM'}`};
+const ago=ts=>{const s=Math.floor((Date.now()-ts)/1000);if(s<60)return'Just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'};
+const isToday=d=>new Date(d).toDateString()===new Date().toDateString();
+const todayISO=()=>new Date().toISOString().split('T')[0];
+const starHTML=(r,sz=12)=>{let h='';for(let i=1;i<=5;i++)h+=`<i class="fas fa-star ${i<=r?'f':''}" style="font-size:${sz}px"></i>`;return h};
+
+/* ===== TOAST ===== */
+function toast(m,t='ti'){
+  const c=document.getElementById('tc'),ic={ts:'fa-check-circle',te:'fa-exclamation-circle',ti:'fa-info-circle'};
+  const el=document.createElement('div');el.className=`tt ${t}`;
+  el.innerHTML=`<i class="fas ${ic[t]}"></i><span>${m}</span>`;c.appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),250)},3200);
+}
+
+/* ===== MODAL ===== */
+let _mcb=null;
+function showM(t,m,bd,cb){
+  document.getElementById('mT').textContent=t;
+  document.getElementById('mM').textContent=m;
+  document.getElementById('mBd').innerHTML=bd||'';
+  document.getElementById('modal').classList.add('show');
+  _mcb=cb;
+  document.getElementById('mOk').onclick=()=>{cM();if(_mcb)_mcb()};
+}
+function cM(){document.getElementById('modal').classList.remove('show')}
+
+/* ===== NAVIGATION ===== */
+const uScr=['uDash','bForm','uBL','uBD','uNf','uProf','uChat','uCont'];
+const aScr=['aDash','aBL','aBD','aChat','aProf'];
+function go(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.getElementById('uNav').style.display=uScr.includes(id)?'flex':'none';
+  document.getElementById('aNav').style.display=aScr.includes(id)?'flex':'none';
+  document.querySelectorAll('#uNav .ni').forEach(n=>n.classList.toggle('on',n.dataset.s===id));
+  document.querySelectorAll('#aNav .ni').forEach(n=>n.classList.toggle('on',n.dataset.s===id));
+  document.getElementById(id).scrollTop=0;
+}
+function nv(el,sc){go(sc)}
+
+/* ===== AUTH TABS ===== */
+function swT(t){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.t===t));
+  document.getElementById('tbg').classList.toggle('r',t==='r');
+  document.getElementById('fL').classList.toggle('on',t==='l');
+  document.getElementById('fR').classList.toggle('on',t==='r');
+}
+
+/* ===== FORGOT PASSWORD ===== */
+let fpMode='user',fpData=null;
+function goForgot(mode){
+  fpMode=mode;fpData=null;
+  document.getElementById('fp1').classList.add('on');document.getElementById('fp2').classList.remove('on');
+  if(mode==='user'){
+    document.getElementById('fpT').textContent='Forgot Password';
+    document.getElementById('fpD').textContent='Enter your registered mobile number to reset your password.';
+    document.getElementById('fpL').textContent='Mobile Number';
+    document.getElementById('fpI').placeholder='03XXXXXXXXX';document.getElementById('fpI').value='';
+  }else{
+    document.getElementById('fpT').textContent='Admin Forgot Password';
+    document.getElementById('fpD').textContent='Enter your admin username to reset your password.';
+    document.getElementById('fpL').textContent='Username';
+    document.getElementById('fpI').placeholder='Enter username';document.getElementById('fpI').value='';
+  }
+  go('forgot');
+}
+function fpBack(){return fpMode==='user'?'auth':'aLog'}
+function fpNext(){
+  const v=document.getElementById('fpI').value.trim();
+  if(!v){toast('Please enter the required field','te');return}
+  if(fpMode==='user'){
+    const u=D.users().find(x=>x.mobile===v);
+    if(!u){toast('No account found with this number','te');return}
+    fpData=u;
+  }else{
+    if(v!=='Umar'){toast('Invalid username','te');return}
+    fpData='admin';
+  }
+  document.getElementById('fp1').classList.remove('on');document.getElementById('fp2').classList.add('on');
+  document.getElementById('fpNP').value='';document.getElementById('fpCP').value='';
+}
+function fpSave(){
+  const np=document.getElementById('fpNP').value,cp=document.getElementById('fpCP').value;
+  if(np.length<4){toast('Password must be at least 4 characters','te');return}
+  if(np!==cp){toast('Passwords do not match','te');return}
+  if(fpMode==='user'&&fpData){
+    const us=D.users();const i=us.findIndex(x=>x.id===fpData.id);
+    if(i!==-1){us[i].password=np;D.setUsers(us)}
+  }else if(fpData==='admin'){
+    const a=D.admin();a.password=np;D.setAdmin(a);
+  }
+  toast('Password reset successfully!','ts');go(fpBack());
+}
+
+/* ===== USER REGISTER ===== */
+function doReg(e){
+  e.preventDefault();const n=document.getElementById('rN').value.trim(),m=document.getElementById('rM').value.trim(),p=document.getElementById('rP').value;
+  if(!n||!m||!p){toast('Fill all fields','te');return}
+  if(m.length<10){toast('Enter a valid mobile number','te');return}
+  const us=D.users();if(us.find(u=>u.mobile===m)){toast('Number already registered','te');return}
+  us.push({id:gid(),fullName:n,mobile:m,password:p,createdAt:Date.now()});D.setUsers(us);
+  toast('Account created!','ts');swT('l');e.target.reset();
+}
+
+/* ===== USER LOGIN ===== */
+function doLogin(e){
+  e.preventDefault();const m=document.getElementById('lM').value.trim(),p=document.getElementById('lP').value;
+  const u=D.users().find(u=>u.mobile===m&&u.password===p);
+  if(!u){toast('Invalid mobile or password','te');return}
+  D.setSess({id:u.id,fullName:u.fullName,mobile:u.mobile});toast('Welcome, '+u.fullName+'!','ts');
+  initU();go('uDash');e.target.reset();
+}
+
+/* ===== ADMIN LOGIN ===== */
+function doALog(e){
+  e.preventDefault();const u=document.getElementById('aU').value.trim(),p=document.getElementById('aP').value;
+  const a=D.admin();
+  if(u===a.username&&p===a.password){
+    D.setASess(true);D.setAdminOn(true);toast('Admin access granted','ts');initA();go('aDash');e.target.reset();
+  }else{toast('Invalid username or password. Please try again.','te')}
+}
+
+/* ===== LOGOUT ===== */
+function doLogout(){showM('Logout','Are you sure?',null,()=>{D.setSess(null);go('auth');toast('Logged out','ti')})}
+function doAOut(){showM('Logout','Exit Admin Panel?',null,()=>{D.setASess(null);D.setAdminOn(false);go('auth');toast('Admin logged out','ti')})}
+window.addEventListener('beforeunload',()=>{if(D.aSess())D.setAdminOn(false)});
+
+/* ===== GPS ===== */
+let gLat=null,gLng=null;
+function getGPS(){
+  const btn=document.getElementById('gpsB'),txt=document.getElementById('gpsT'),c=document.getElementById('gpsC');
+  if(!navigator.geolocation){toast('Geolocation not supported','te');return}
+  txt.textContent='Getting location...';btn.style.pointerEvents='none';
+  navigator.geolocation.getCurrentPosition(p=>{
+    gLat=p.coords.latitude;gLng=p.coords.longitude;txt.textContent='Location Captured';
+    btn.classList.add('ok');c.style.display='block';c.textContent=`${gLat.toFixed(6)}, ${gLng.toFixed(6)}`;
+    btn.style.pointerEvents='auto';toast('Location captured','ts');
+  },()=>{txt.textContent='Capture My Location';btn.style.pointerEvents='auto';toast('Enable GPS and try again','te')},{enableHighAccuracy:true,timeout:15000});
+}
+
+/* ===== SUBMIT BOOKING ===== */
+function doBook(e){
+  e.preventDefault();const s=D.sess();if(!s){toast('Login first','te');return}
+  const b={id:gid(),userId:s.id,fullName:document.getElementById('bN').value.trim(),mobile:document.getElementById('bM').value.trim(),
+    address:document.getElementById('bA').value.trim(),latitude:gLat,longitude:gLng,area:document.getElementById('bAr').value.trim(),
+    requiredDate:document.getElementById('bD').value,requiredTime:document.getElementById('bT').value,
+    category:document.getElementById('bC').value,notes:document.getElementById('bNt').value.trim(),
+    status:'pending',createdAt:Date.now(),updatedAt:Date.now(),rating:0,deliveryBoy:null,payment:{amount:0,status:'none'}};
+  if(!b.fullName||!b.mobile||!b.address||!b.area||!b.requiredDate||!b.requiredTime||!b.category){toast('Fill all required fields','te');return}
+  const bk=D.bookings();bk.unshift(b);D.setBookings(bk);toast('Booking submitted! Status: Pending','ts');
+  e.target.reset();gLat=null;gLng=null;document.getElementById('gpsT').textContent='Capture My Location';
+  document.getElementById('gpsB').classList.remove('ok');document.getElementById('gpsC').style.display='none';
+  document.getElementById('bN').value=s.fullName;document.getElementById('bM').value=s.mobile;document.getElementById('bD').min=todayISO();
+  rUD();go('uDash');
+}
+
+/* ===== RENDER: USER DASHBOARD ===== */
+function rUD(){
+  const s=D.sess();if(!s)return;
+  const bk=D.bookings().filter(b=>b.userId===s.id&&b.status!=='deleted');
+  const pe=bk.filter(b=>b.status==='pending').length,ac=bk.filter(b=>b.status==='accepted').length,co=bk.filter(b=>b.status==='completed').length;
+  const aOn=D.adminOn();
+  document.getElementById('uGr').textContent='Hello, '+s.fullName.split(' ')[0]+'!';
+  document.getElementById('uSt').innerHTML=`<span class="dot ${aOn?'onl':'ofl'}"></span> Admin is ${aOn?'Online':'Offline'}`;
+  document.getElementById('uAv').textContent=s.fullName.charAt(0).toUpperCase();
+  document.getElementById('uSts').innerHTML=`
+    <div class="sc" onclick="go('uBL')"><div class="sci" style="background:var(--sucb);color:var(--suc)"><i class="fas fa-clipboard-list"></i></div><div class="scn">${bk.length}</div><div class="scl">Total</div></div>
+    <div class="sc" onclick="go('uBL')"><div class="sci" style="background:var(--wrnb);color:var(--wrn)"><i class="fas fa-clock"></i></div><div class="scn">${pe}</div><div class="scl">Pending</div></div>
+    <div class="sc" onclick="go('uBL')"><div class="sci" style="background:var(--ibg);color:var(--s)"><i class="fas fa-check-circle"></i></div><div class="scn">${ac}</div><div class="scl">Accepted</div></div>
+    <div class="sc" onclick="go('uBL')"><div class="sci" style="background:var(--sucb);color:var(--suc)"><i class="fas fa-flag-checkered"></i></div><div class="scn">${co}</div><div class="scl">Completed</div></div>`;
+  const rec=bk.slice(0,5);
+  document.getElementById('uRc').innerHTML=rec.length?rec.map(b=>bcHTML(b,'u')).join(''):`<div class="es"><i class="fas fa-inbox"></i><h3>No bookings yet</h3><p>Tap Book to place your first order</p></div>`;
+  uBadge();
+}
+
+/* ===== RENDER: USER BOOKINGS ===== */
+function rUBL(){
+  const s=D.sess();if(!s)return;
+  const bk=D.bookings().filter(b=>b.userId===s.id&&b.status!=='deleted');
+  document.getElementById('uBLc').innerHTML=bk.length?bk.map(b=>bcHTML(b,'u')).join(''):`<div class="es"><i class="fas fa-inbox"></i><h3>No bookings found</h3></div>`;
+}
+
+/* ===== BOOKING CARD ===== */
+function bcHTML(b,ctx){
+  const cl={existing:'ce',family:'cf','new':'cnn'},lb={existing:'Existing Tanker',family:'Family','new':'New Customer'};
+  const msgs=D.msgs().filter(m=>m.bookingId===b.id);
+  const unread=ctx==='u'?msgs.filter(m=>m.sender==='admin'&&!m.readByUser).length:0;
+  const chatBadge=unread>0?`<span class="sb" style="background:var(--ibg);color:var(--s);font-size:9px"><i class="fas fa-comment" style="margin-right:3px"></i>${unread}</span>`:'';
+  return`<div class="bc" onclick="${ctx==='u'?`openUD('${b.id}')`:`openAD('${b.id}')`}">
+    <div class="bc-t"><span class="bc-id">#${b.id.toUpperCase().slice(-6)}</span><span class="bc-cat ${cl[b.category]}">${lb[b.category]}</span></div>
+    <div class="bc-nm">${b.fullName}</div>
+    <div class="bc-m"><span><i class="fas fa-phone"></i> ${b.mobile}</span><span><i class="fas fa-map-marker-alt"></i> ${b.area}</span><span><i class="fas fa-calendar"></i> ${fmtD(b.requiredDate)} at ${fmtT(b.requiredTime)}</span></div>
+    <div class="bc-f"><span class="bc-tm">${ago(b.createdAt)}${chatBadge}</span><span class="sb s${b.status[0]}">${b.status}</span></div>
+  </div>`;
+}
+
+/* ===== USER BOOKING DETAIL ===== */
+function openUD(id){
+  const b=D.bookings().find(x=>x.id===id);if(!b)return;
+  const cl={existing:'Existing Tanker Customer',family:'Family Customer','new':'New Customer'};
+  let mapH='';
+  if(b.latitude&&b.longitude)mapH=`<div class="mw"><iframe src="https://maps.google.com/maps?q=${b.latitude},${b.longitude}&z=16&output=embed" allowfullscreen loading="lazy"></iframe></div><a href="https://www.google.com/maps?q=${b.latitude},${b.longitude}" target="_blank" style="display:inline-flex;align-items:center;gap:4px;margin-top:6px;color:var(--s);font-size:11px;font-weight:600"><i class="fas fa-external-link-alt"></i> Open in Maps</a>`;
+  // Delivery boy card
+  let dbH='';
+  if(b.deliveryBoy)dbH=`<div class="dbc"><div class="db-av"><i class="fas fa-truck"></i></div><div class="db-n"><h4>${b.deliveryBoy.name}</h4><p>Delivery Boy &bull; <a href="tel:${b.deliveryBoy.phone}">${b.deliveryBoy.phone}</a></p></div></div>`;
+  // Payment card
+  let payH='';
+  if(b.payment&&b.payment.amount>0){
+    const paid=b.payment.status==='paid';
+    payH=`<div class="payc ${paid?'paid':'unpaid'}"><div class="pay-lbl">Total Payment</div><div class="pay-amt">Rs ${b.payment.amount.toLocaleString()}</div><div class="pay-st" style="background:${paid?'var(--sucb)':'var(--wrnb)'};color:${paid?'var(--suc)':'var(--wrn)'}"><i class="fas ${paid?'fa-check-circle':'fa-clock'}"></i> ${paid?'Paid':'Unpaid'}</div>${!paid?'<div class="pay-msg">Your total payment is Rs '+b.payment.amount.toLocaleString()+'. Please complete your payment.</div>':''}</div>`;
+  }
+  // Rating
+  let ratH='';
+  if(b.status==='completed'&&!b.rating)ratH=`<div class="ap"><h3><i class="fas fa-star" style="color:var(--wrn)"></i> Rate This Service</h3><div class="stars" id="ratStars">${starHTML(0,22)}</div><button class="btn bg bsm" style="margin-top:12px" onclick="submitRating('${b.id}')"><i class="fas fa-check"></i> Submit Rating</button></div>`;
+  else if(b.rating)ratH=`<div class="ap"><h3><i class="fas fa-star" style="color:var(--wrn)"></i> Your Rating</h3><div class="stars">${starHTML(b.rating,22)}</div></div>`;
+  // Chat button
+  let chatBtn=`<div style="padding:0 22px;margin-bottom:20px"><button class="btn bo bsm" style="width:100%" onclick="openUChat('${b.id}')"><i class="fas fa-comment-dots"></i> Chat with Admin</button></div>`;
+
+  document.getElementById('uBDc').innerHTML=`
+    <div class="ds"><h3>Booking Info</h3><div class="dc">
+      <div class="dr"><span class="dl">ID</span><span class="dv">#${b.id.toUpperCase()}</span></div>
+      <div class="dr"><span class="dl">Status</span><span class="dv"><span class="sb s${b.status[0]}">${b.status}</span></span></div>
+      <div class="dr"><span class="dl">Category</span><span class="dv">${cl[b.category]}</span></div>
+      <div class="dr"><span class="dl">Name</span><span class="dv">${b.fullName}</span></div>
+      <div class="dr"><span class="dl">Mobile</span><span class="dv"><a href="tel:${b.mobile}" style="color:var(--s)">${b.mobile}</a></span></div>
+      <div class="dr"><span class="dl">Address</span><span class="dv">${b.address}</span></div>
+      <div class="dr"><span class="dl">Area</span><span class="dv">${b.area}</span></div>
+      <div class="dr"><span class="dl">Date</span><span class="dv">${fmtD(b.requiredDate)}</span></div>
+      <div class="dr"><span class="dl">Time</span><span class="dv">${fmtT(b.requiredTime)}</span></div>
+      ${b.notes?`<div class="dr"><span class="dl">Notes</span><span class="dv">${b.notes}</span></div>`:''}
+      <div class="dr"><span class="dl">Submitted</span><span class="dv">${fmtD(b.createdAt)}</span></div>
+    </div></div>
+    ${dbH}${payH}${ratH}
+    <div class="ds"><h3>Location</h3><div class="dc">${b.latitude&&b.longitude?`<p style="font-size:10px;color:var(--t3);margin-bottom:3px">${b.latitude.toFixed(6)}, ${b.longitude.toFixed(6)}</p>${mapH}`:'<p style="font-size:12px;color:var(--t3)">No location</p>'}</div></div>
+    ${chatBtn}`;
+  // Star click handlers
+  if(b.status==='completed'&&!b.rating){
+    setTimeout(()=>{
+      const stars=document.querySelectorAll('#ratStars i');
+      let sel=0;
+      stars.forEach((s,i)=>{
+        s.onclick=()=>{sel=i+1;stars.forEach((st,j)=>st.classList.toggle('f',j<sel))};
+        s.onmouseenter=()=>stars.forEach((st,j)=>st.classList.toggle('f',j<=i));
+      });
+      document.getElementById('ratStars').onmouseleave=()=>stars.forEach((st,j)=>st.classList.toggle('f',j<sel));
+    },50);
+  }
+  go('uBD');
+}
+
+/* ===== SUBMIT RATING ===== */
+function submitRating(id){
+  const stars=document.querySelectorAll('#ratStars i');
+  const r=[...stars].filter(s=>s.classList.contains('f')).length;
+  if(!r){toast('Please select a rating','te');return}
+  const bk=D.bookings();const i=bk.findIndex(b=>b.id===id);
+  if(i!==-1){bk[i].rating=r;D.setBookings(bk);toast('Rating submitted!','ts');openUD(id)}
+}
+
+/* ===== NOTIFICATIONS ===== */
+function rUNf(){
+  const s=D.sess();if(!s)return;
+  let ns=D.notifs().filter(n=>n.userId===s.id).sort((a,b)=>b.createdAt-a.createdAt);
+  const all=D.notifs();all.forEach(n=>{if(n.userId===s.id)n.read=true});D.setNotifs(all);uBadge();
+  const ic={accepted:'nac',rejected:'nrc',completed:'ncc',payment:'npc',message:'nmc',delivery:'nac'};
+  const lb={accepted:'Booking Accepted',rejected:'Booking Rejected',completed:'Booking Completed',payment:'Payment Update',message:'New Message',delivery:'Delivery Boy Assigned'};
+  document.getElementById('uNfc').innerHTML=ns.length?ns.map(n=>`<div class="nc"><div class="nic ${ic[n.type]||'nmc'}"><i class="fas ${n.type==='accepted'?'fa-check-circle':n.type==='rejected'?'fa-times-circle':n.type==='completed'?'fa-flag-checkered':n.type==='payment'?'fa-money-bill':n.type==='delivery'?'fa-truck':'fa-comment'}"></i></div><div class="nct"><h4>${lb[n.type]||'Notification'}</h4><p>${n.message}</p><div class="nt">${ago(n.createdAt)}</div></div></div>`).join(''):`<div class="es"><i class="fas fa-bell-slash"></i><h3>No notifications</h3></div>`;
+}
+function uBadge(){
+  const s=D.sess();if(!s)return;
+  const c=D.notifs().filter(n=>n.userId===s.id&&!n.read).length;
+  const b=document.getElementById('nBg');if(c>0){b.style.display='flex';b.textContent=c}else{b.style.display='none'}
+}
+function addN(uid,bid,type,msg){
+  const ns=D.notifs();ns.push({id:gid(),userId:uid,bookingId:bid,type,message:msg,read:false,createdAt:Date.now()});D.setNotifs(ns);
+}
+
+/* ===== USER PROFILE ===== */
+function rUProf(){
+  const s=D.sess();if(!s)return;
+  document.getElementById('uPrc').innerHTML=`
+    <div class="prc"><div class="pr-av">${s.fullName.charAt(0).toUpperCase()}</div><h3>${s.fullName}</h3><p>${s.mobile}</p></div>
+    <div class="si" onclick="go('uCont')"><i class="fas fa-headset" style="color:var(--s)"></i><div class="st"><h4>Contact Us</h4><p>Phone: 03077152915</p></div><i class="fas fa-chevron-right sa"></i></div>
+    <div class="si" onclick="showChgPass('user')"><i class="fas fa-key" style="color:var(--wrn)"></i><div class="st"><h4>Change Password</h4><p>Update your account password</p></div><i class="fas fa-chevron-right sa"></i></div>
+    <div class="sep"></div>
+    <div class="si dng" onclick="delAccount()"><i class="fas fa-trash-alt"></i><div class="st"><h4>Delete Account</h4><p>Permanently remove all your data</p></div><i class="fas fa-chevron-right sa"></i></div>
+    <div style="height:10px"></div>
+    <div style="padding:0 22px"><button class="btn bo" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+    <div style="height:20px"></div>`;
+}
+
+/* ===== CHANGE PASSWORD ===== */
+function showChgPass(who){
+  const bd=`<div class="fg"><label>Current Password</label><input class="fi" type="password" id="cpCur" placeholder="Enter current password"></div><div class="fg"><label>New Password</label><input class="fi" type="password" id="cpNew" placeholder="Enter new password"></div><div class="fg"><label>Confirm New Password</label><input class="fi" type="password" id="cpConf" placeholder="Confirm new password"></div>`;
+  showM('Change Password','Enter your current and new password.',bd,()=>{
+    const cur=document.getElementById('cpCur').value,nw=document.getElementById('cpNew').value,cnf=document.getElementById('cpConf').value;
+    if(!cur||!nw||!cnf){toast('Fill all fields','te');return}
+    if(nw.length<4){toast('New password must be at least 4 characters','te');return}
+    if(nw!==cnf){toast('Passwords do not match','te');return}
+    if(who==='user'){
+      const s=D.sess();const us=D.users();const i=us.findIndex(u=>u.id===s.id);
+      if(i===-1||us[i].password!==cur){toast('Current password is incorrect','te');return}
+      us[i].password=nw;D.setUsers(us);toast('Password changed!','ts');
+    }else{
+      const a=D.admin();if(a.password!==cur){toast('Current password is incorrect','te');return}
+      a.password=nw;D.setAdmin(a);toast('Admin password changed!','ts');
+    }
+  });
+}
+
+/* ===== DELETE ACCOUNT ===== */
+function delAccount(){
+  showM('Delete Account','This will permanently delete your account and ALL your data including bookings, messages, and notifications. This cannot be undone.',null,()=>{
+    const s=D.sess();if(!s)return;
+    const uid=s.id;
+    // Remove user
+    D.setUsers(D.users().filter(u=>u.id!==uid));
+    // Remove bookings
+    D.setBookings(D.bookings().filter(b=>b.userId!==uid));
+    // Remove notifications
+    D.setNotifs(D.notifs().filter(n=>n.userId!==uid));
+    // Remove messages
+    D.setMsgs(D.msgs().filter(m=>m.userId!==uid));
+    D.setSess(null);toast('Account deleted permanently','ti');go('auth');
+  });
+}
+
+/* ===== CHAT ===== */
+let curChatId=null;
+function openUChat(bid){
+  curChatId=bid;
+  const b=D.bookings().find(x=>x.id===bid);
+  document.getElementById('ucHT').textContent='Chat - #'+bid.toUpperCase().slice(-6);
+  document.getElementById('ucHP').textContent=b?b.area:'Booking';
+  // Mark messages as read
+  const ms=D.msgs();ms.forEach(m=>{if(m.bookingId===bid&&m.sender==='admin')m.readByUser=true});D.setMsgs(ms);
+  rChat('u');go('uChat');
+}
+function openAChat(bid){
+  curChatId=bid;
+  const b=D.bookings().find(x=>x.id===bid);
+  document.getElementById('acHT').textContent='Chat - #'+bid.toUpperCase().slice(-6);
+  document.getElementById('acHP').textContent=b?b.fullName:'Customer';
+  rChat('a');go('aChat');
+}
+function rChat(who){
+  const ms=D.msgs().filter(m=>m.bookingId===curChatId).sort((a,b)=>a.createdAt-b.createdAt);
+  const s=D.sess();const adminName='Admin';
+  const el=document.getElementById(who==='u'?'ucMs':'acMs');
+  el.innerHTML=ms.length?ms.map(m=>{
+    const isMe=who==='u'?(m.sender==='user'):(m.sender==='admin');
+    const avCls=isMe?(who==='u'?'ua':'aa'):(who==='u'?'aa':'ua');
+    const name=isMe?'You':(m.sender==='admin'?'Admin':'Customer');
+    return`<div class="cm ${isMe?'me':'them'}"><div class="cm-av ${avCls}">${name[0]}</div><div><div class="cm-b">${m.text}</div><div class="cm-tm">${new Date(m.createdAt).toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit'})}</div></div></div>`;
+  }).join(''):'<div class="es"><i class="fas fa-comments"></i><h3>No messages yet</h3><p>Start the conversation</p></div>';
+  el.scrollTop=el.scrollHeight;
+}
+function sendChat(sender){
+  const inp=document.getElementById(sender==='user'?'ucIn':'acIn');
+  const txt=inp.value.trim();if(!txt||!curChatId)return;
+  const s=D.sess();
+  const ms=D.msgs();
+  ms.push({id:gid(),bookingId:curChatId,userId:sender==='user'?s.id:null,sender,text:txt,readByUser:sender==='user',createdAt:Date.now()});
+  D.setMsgs(ms);
+  // If admin sends, notify user
+  if(sender==='admin'){
+    const b=D.bookings().find(x=>x.id===curChatId);
+    if(b)addN(b.userId,curChatId,'message','Admin: '+txt);
+  }
+  // If user sends, could notify admin (admin sees in booking list badge)
+  inp.value='';rChat(sender);
+}
+
+/* ===== ADMIN: INIT ===== */
+let aFilt='all';
+function initA(){rAD();rACh();rAB()}
+function rAD(){
+  const bk=D.bookings().filter(b=>b.status!=='deleted');
+  const t=bk.length,p=bk.filter(b=>b.status==='pending').length,a=bk.filter(b=>b.status==='accepted').length,
+        r=bk.filter(b=>b.status==='rejected').length,c=bk.filter(b=>b.status==='completed').length,td=bk.filter(b=>isToday(b.requiredDate)).length;
+  document.getElementById('aSts').innerHTML=`
+    <div class="asc"><div class="n" style="color:var(--t)">${t}</div><div class="l">Total</div></div>
+    <div class="asc"><div class="n" style="color:var(--wrn)">${p}</div><div class="l">Pending</div></div>
+    <div class="asc"><div class="n" style="color:var(--suc)">${a}</div><div class="l">Accepted</div></div>
+    <div class="asc"><div class="n" style="color:var(--dng)">${r}</div><div class="l">Rejected</div></div>
+    <div class="asc"><div class="n" style="color:var(--s)">${c}</div><div class="l">Completed</div></div>
+    <div class="asc"><div class="n" style="color:var(--p)">${td}</div><div class="l">Today</div></div>`;
+  // Avg rating
+  const rated=bk.filter(b=>b.status==='completed'&&b.rating>0);
+  const avg=rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toFixed(1):'0.0';
+  document.getElementById('aRat').innerHTML=rated.length?`<div class="arating"><div class="num">${avg}</div><div><div class="sm">${starHTML(Math.round(+avg),11)}</div><div class="cnt">${rated.length} rating${rated.length>1?'s':''}</div></div></div>`:'';
+  const pend=bk.filter(b=>b.status==='pending');
+  document.getElementById('aPnd').innerHTML=pend.length?pend.map(b=>bcHTML(b,'a')).join(''):`<div class="es"><i class="fas fa-check-double"></i><h3>All caught up!</h3><p>No pending requests</p></div>`;
+}
+function rACh(){
+  ['all','pending','accepted','rejected','completed'].forEach(s=>{
+    document.getElementById('aCh').innerHTML=['all','pending','accepted','rejected','completed'].map(s=>`<div class="fc ${aFilt===s?'on':''}" onclick="aFilt='${s}';rACh();rAB()">${s==='all'?'All':s[0].toUpperCase()+s.slice(1)}</div>`).join('');
+  });
+}
+function rAB(){
+  let bk=D.bookings().filter(b=>b.status!=='deleted');
+  if(aFilt!=='all')bk=bk.filter(b=>b.status===aFilt);
+  const from=document.getElementById('dF').value,to=document.getElementById('dTo').value;
+  if(from)bk=bk.filter(b=>b.requiredDate>=from);if(to)bk=bk.filter(b=>b.requiredDate<=to);
+  const q=document.getElementById('aS').value.trim().toLowerCase();
+  if(q)bk=bk.filter(b=>b.fullName.toLowerCase().includes(q)||b.mobile.includes(q)||b.area.toLowerCase().includes(q)||b.id.includes(q));
+  document.getElementById('aBLc').innerHTML=bk.length?bk.map(b=>bcHTML(b,'a')).join(''):`<div class="es"><i class="fas fa-search"></i><h3>No bookings found</h3></div>`;
+}
+
+/* ===== ADMIN BOOKING DETAIL ===== */
+function openAD(id){
+  const b=D.bookings().find(x=>x.id===id);if(!b)return;
+  const cl={existing:'Existing Tanker Customer',family:'Family Customer','new':'New Customer'};
+  let mapH='';
+  if(b.latitude&&b.longitude)mapH=`<div class="mw"><iframe src="https://maps.google.com/maps?q=${b.latitude},${b.longitude}&z=16&output=embed" allowfullscreen loading="lazy"></iframe></div><a href="https://www.google.com/maps?q=${b.latitude},${b.longitude}" target="_blank" style="display:inline-flex;align-items:center;gap:4px;margin-top:6px;color:var(--s);font-size:11px;font-weight:600"><i class="fas fa-external-link-alt"></i> Open in Maps</a>`;
+
+  // Actions based on status
+  let actH='';
+  if(b.status==='pending'){
+    actH=`<div class="ap"><h3><i class="fas fa-gavel"></i> Take Action</h3><div class="abtn">
+      <button class="btn bg bsm" onclick="aAct('${b.id}','accepted')"><i class="fas fa-check"></i> Accept</button>
+      <button class="btn bd bsm" onclick="aAct('${b.id}','rejected')"><i class="fas fa-times"></i> Reject</button>
+      <button class="btn bo bsm" style="color:var(--dng);border-color:rgba(255,82,82,.3)" onclick="aDel('${b.id}')"><i class="fas fa-trash"></i> Delete</button>
+    </div></div>`;
+  }else if(b.status==='accepted'){
+    actH=`<div class="ap"><h3><i class="fas fa-gavel"></i> Actions</h3><div class="abtn">
+      <button class="btn binf bsm" onclick="aAct('${b.id}','completed')"><i class="fas fa-flag-checkered"></i> Completed</button>
+      <button class="btn bo bsm" style="color:var(--dng);border-color:rgba(255,82,82,.3)" onclick="aDel('${b.id}')"><i class="fas fa-trash"></i> Delete</button>
+    </div></div>`;
+  }else{
+    actH=`<div class="ap"><h3><i class="fas fa-info-circle"></i> Status</h3><p style="font-size:12px;color:var(--t3);margin-bottom:10px">This booking is <strong style="color:${b.status==='completed'?'var(--s)':'var(--dng)'}">${b.status}</strong>.</p>
+    <div class="abtn"><button class="btn bo bsm" style="color:var(--dng);border-color:rgba(255,82,82,.3)" onclick="aDel('${b.id}')"><i class="fas fa-trash"></i> Delete</button></div></div>`;
+  }
+
+  // Delivery boy assignment
+  let dbH=`<div class="ap"><h3><i class="fas fa-truck"></i> Assign Delivery Boy</h3>
+    <div style="display:flex;gap:8px;margin-bottom:10px"><input class="fi" id="dbName" placeholder="Delivery boy name" style="flex:1" value="${b.deliveryBoy?b.deliveryBoy.name:''}"><input class="fi" id="dbPhone" placeholder="Phone number" style="flex:1" value="${b.deliveryBoy?b.deliveryBoy.phone:''}"></div>
+    <button class="btn bg bsm" onclick="assignDB('${b.id}')"><i class="fas fa-user-plus"></i> ${b.deliveryBoy?'Update Assignment':'Assign Delivery Boy'}</button></div>`;
+
+  // Payment
+  let payH=`<div class="ap"><h3><i class="fas fa-money-bill-wave"></i> Set Payment</h3>
+    <div style="display:flex;gap:8px;margin-bottom:10px"><input class="fi" type="number" id="payAmt" placeholder="Amount in Rs" style="flex:1" value="${b.payment&&b.payment.amount?b.payment.amount:''}"></div>
+    <div class="abtn">
+      <button class="btn bg bsm" onclick="setPay('${b.id}','unpaid')"><i class="fas fa-tag"></i> Set Amount</button>
+      ${b.payment&&b.payment.amount>0&&b.payment.status!=='paid'?`<button class="btn bsm" style="background:var(--p);color:#fff" onclick="setPay('${b.id}','paid')"><i class="fas fa-check-circle"></i> Mark Paid</button>`:''}
+    </div></div>`;
+
+  // Rating display
+  let ratH=b.rating?`<div class="ap"><h3><i class="fas fa-star" style="color:var(--wrn)"></i> Customer Rating</h3><div class="stars">${starHTML(b.rating,20)}</div></div>`:'';
+
+  // Chat
+  let chatH=`<div style="padding:0 22px;margin-bottom:20px"><button class="btn bo bsm" style="width:100%" onclick="openAChat('${b.id}')"><i class="fas fa-comment-dots"></i> Chat with Customer</button></div>`;
+
+  document.getElementById('aBDc').innerHTML=`
+    <div class="ds"><h3>Customer Info</h3><div class="dc">
+      <div class="dr"><span class="dl">ID</span><span class="dv">#${b.id.toUpperCase()}</span></div>
+      <div class="dr"><span class="dl">Status</span><span class="dv"><span class="sb s${b.status[0]}">${b.status}</span></span></div>
+      <div class="dr"><span class="dl">Category</span><span class="dv">${cl[b.category]}</span></div>
+      <div class="dr"><span class="dl">Name</span><span class="dv">${b.fullName}</span></div>
+      <div class="dr"><span class="dl">Mobile</span><span class="dv"><a href="tel:${b.mobile}" class="btn bxs bg" style="display:inline-flex;margin-top:-2px"><i class="fas fa-phone"></i> Call</a></span></div>
+      <div class="dr"><span class="dl">Address</span><span class="dv">${b.address}</span></div>
+      <div class="dr"><span class="dl">Area</span><span class="dv">${b.area}</span></div>
+      <div class="dr"><span class="dl">Date</span><span class="dv">${fmtD(b.requiredDate)}</span></div>
+      <div class="dr"><span class="dl">Time</span><span class="dv">${fmtT(b.requiredTime)}</span></div>
+      ${b.notes?`<div class="dr"><span class="dl">Notes</span><span class="dv">${b.notes}</span></div>`:''}
+      <div class="dr"><span class="dl">Submitted</span><span class="dv">${fmtD(b.createdAt)}</span></div>
+    </div></div>
+    <div class="ds"><h3>Location</h3><div class="dc">${b.latitude&&b.longitude?`<p style="font-size:10px;color:var(--t3);margin-bottom:3px">${b.latitude.toFixed(6)}, ${b.longitude.toFixed(6)}</p>${mapH}`:'<p style="font-size:12px;color:var(--t3)">No location</p>'}</div></div>
+    ${actH}${dbH}${payH}${ratH}${chatH}<div style="height:20px"></div>`;
+  go('aBD');
+}
+
+/* ===== ADMIN ACTIONS ===== */
+function aAct(id,newSt){
+  const msgs={accepted:'Your booking has been accepted. Our water tanker will arrive at your location shortly.',rejected:'Sorry, your booking cannot be accepted at this time. Please try again later.',completed:'Your water tanker delivery has been completed. Thank you for choosing Umar Tanker!'};
+  const lb={accepted:'Accept',rejected:'Reject',completed:'Complete'};
+  showM(`${lb[newSt]} Booking`,`Are you sure?`,null,()=>{
+    const bk=D.bookings();const i=bk.findIndex(b=>b.id===id);if(i===-1)return;
+    bk[i].status=newSt;bk[i].updatedAt=Date.now();D.setBookings(bk);
+    addN(bk[i].userId,id,newSt,msgs[newSt]);toast(`Booking ${newSt}`,'ts');rAD();rAB();openAD(id);
+  });
+}
+function aDel(id){
+  showM('Delete Booking','Permanently delete this booking?',null,()=>{
+    const bk=D.bookings();const i=bk.findIndex(b=>b.id===id);if(i===-1)return;
+    bk[i].status='deleted';bk[i].updatedAt=Date.now();D.setBookings(bk);toast('Deleted','ti');rAD();rAB();go('aBL');
+  });
+}
+function assignDB(id){
+  const name=document.getElementById('dbName').value.trim(),phone=document.getElementById('dbPhone').value.trim();
+  if(!name||!phone){toast('Enter name and phone','te');return}
+  const bk=D.bookings();const i=bk.findIndex(b=>b.id===id);if(i===-1)return;
+  const isNew=!bk[i].deliveryBoy;
+  bk[i].deliveryBoy={name,phone};bk[i].updatedAt=Date.now();D.setBookings(bk);
+  if(isNew)addN(bk[i].userId,id,'delivery',`Your water tanker has been assigned to ${name}. Contact: ${phone}.`);
+  toast(`Delivery boy ${isNew?'assigned':'updated'}!`,'ts');openAD(id);
+}
+function setPay(id,st){
+  const amt=parseInt(document.getElementById('payAmt').value);
+  if(!amt||amt<=0){toast('Enter a valid amount','te');return}
+  const bk=D.bookings();const i=bk.findIndex(b=>b.id===id);if(i===-1)return;
+  bk[i].payment={amount:amt,status:st};bk[i].updatedAt=Date.now();D.setBookings(bk);
+  if(st==='unpaid')addN(bk[i].userId,id,'payment',`Your total payment is Rs ${amt.toLocaleString()}. Please complete your payment.`);
+  else addN(bk[i].userId,id,'payment',`Your payment of Rs ${amt.toLocaleString()} has been confirmed.`);
+  toast(st==='paid'?'Marked as paid':'Payment amount set','ts');openAD(id);
+}
+
+/* ===== ADMIN PROFILE ===== */
+function rAProf(){
+  const a=D.admin();
+  document.getElementById('aPrc').innerHTML=`
+    <div class="prc"><div class="pr-av"><i class="fas fa-shield-halved" style="font-size:28px"></i></div><h3>${a.username}</h3><p>Administrator</p></div>
+    <div class="si" onclick="showChgPass('admin')"><i class="fas fa-key" style="color:var(--wrn)"></i><div class="st"><h4>Change Password</h4><p>Update admin password</p></div><i class="fas fa-chevron-right sa"></i></div>
+    <div class="si"><i class="fas fa-info-circle" style="color:var(--s)"></i><div class="st"><h4>App Info</h4><p>Umar Tanker v2.0</p></div></div>
+    <div style="height:16px"></div>
+    <div style="padding:0 22px"><button class="btn bo" onclick="doAOut()"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+    <div style="height:20px"></div>`;
+}
+
+/* ===== INIT USER ===== */
+function initU(){
+  const s=D.sess();if(!s)return;
+  document.getElementById('bN').value=s.fullName;document.getElementById('bM').value=s.mobile;document.getElementById('bD').min=todayISO();
+  rUD();rUBL();rUNf();rUProf();
+}
+
+/* ===== APP START ===== */
+let splashDone=false;
+function start(){
+  if(splashDone){afterSplash();return}
+  setTimeout(()=>{splashDone=true;afterSplash()},2400);
+}
+function afterSplash(){
+  const as=D.aSess(),us=D.sess();
+  if(as){D.setAdminOn(true);initA();go('aDash')}
+  else if(us){
+    const u=D.users().find(x=>x.id===us.id);
+    if(u){initU();go('uDash')}else{D.setSess(null);go('auth')}
+  }else go('auth');
+}
+start();
+</script>
+</body>
+</html>
